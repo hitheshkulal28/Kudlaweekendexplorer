@@ -1,0 +1,6 @@
+{
+  "name": "Kudla Weekend Explorer",
+  "description": "An exclusive, high-performance 48-hour curated itinerary for Mangalore (Kudla), designed for mobile explorers seeking a zero-decision weekend adventure with historical chapels, pristine beaches, and local culinary treasures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

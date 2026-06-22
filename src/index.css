@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", "Helvetica Neue", sans-serif;
+  
+  --color-teal-deep: #006D77;
+  --color-teal-light: #83C5BE;
+  --color-sand-warm: #EDC9AF;
+  --color-sand-pale: #FDFBF7;
+  --color-gold-temple: #D4AF37;
+  --color-charcoal-soft: #1A1A1A;
+  --color-charcoal-dark: #121212;
+}
+
+body {
+  background-color: #FDFBF7;
+  color: #1A1A1A;
+  font-family: var(--font-sans);
+}
+
+.serif-title {
+  font-family: var(--font-serif);
+}
+
+/* Custom scrollbar for mobile feel */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 109, 119, 0.2);
+  border-radius: 4px;
+}
