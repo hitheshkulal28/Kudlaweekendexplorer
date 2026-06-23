@@ -1,29 +1,31 @@
 import { useState, useEffect, useMemo, MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { 
-  MapPin, 
-  CheckCircle2, 
-  Circle, 
-  Clock, 
-  Utensils, 
-  Sunset, 
-  Palmtree, 
-  Navigation, 
-  ChevronDown, 
-  ChevronUp, 
-  X, 
-  Sun, 
+import {
+  MapPin,
+  CheckCircle2,
+  Circle,
+  Clock,
+  Utensils,
+  Sunset,
+  Palmtree,
+  Navigation,
+  ChevronDown,
+  ChevronUp,
+  X,
+  Sun,
   Moon,
-  CloudRain, 
-  ExternalLink, 
-  Car, 
-  RotateCcw, 
+  CloudRain,
+  ExternalLink,
+  Car,
+  RotateCcw,
   Languages,
   Compass,
   ArrowRight,
   Info
 } from 'lucide-react';
 import { ITINERARY_DATA, LOGISTICS_TIPS, ItineraryItem, Phrase } from './data';
+import MangaloreCityImg from './assets/images/NammaKudla.jpg';
+import LogoImg from './assets/images/Screenshot_2026-06-23_213845-removebg-preview.png';
 
 export default function App() {
   const [activeDay, setActiveDay] = useState<'day1' | 'day2'>('day1');
@@ -36,7 +38,7 @@ export default function App() {
       return {};
     }
   });
-  
+
   // Dark mode state
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -141,8 +143,8 @@ export default function App() {
   // Color theme helpers based on state (WCAG AA Compliant, Luxury Minimalist Sand & Charcoal Slate)
   const c = {
     bg: darkMode ? 'bg-[#121212] text-[#F5F5F5]' : 'bg-[#FDFBF7] text-[#212121]',
-    card: darkMode 
-      ? 'bg-[#1E1E1E] border border-[#333333] text-[#F5F5F5] shadow-[0_4px_6px_rgba(0,0,0,0.1)] rounded-xl' 
+    card: darkMode
+      ? 'bg-[#1E1E1E] border border-[#333333] text-[#F5F5F5] shadow-[0_4px_6px_rgba(0,0,0,0.1)] rounded-xl'
       : 'bg-white border-2 border-[#D1D1D1] text-[#212121] shadow-[0_4px_6px_rgba(0,0,0,0.1)] rounded-xl',
     accent: darkMode ? 'bg-[#292929]' : 'bg-[#FDFBF7]',
     border: darkMode ? 'border-[#333333]' : 'border-2 border-[#D1D1D1]',
@@ -158,28 +160,46 @@ export default function App() {
 
   return (
     <div className={`min-h-screen ${c.bg} flex flex-col items-center justify-start transition-colors duration-300 antialiased selection:bg-[#EDC9AF] selection:text-[#333]`}>
-      
+
+      {/* Hero Image Section */}
+      <div className="relative w-full h-[40vh] sm:h-[50vh] min-h-[300px]">
+        <img
+          src={MangaloreCityImg}
+          alt="Mangalore City"
+          className="w-full h-full object-cover"
+        />
+        {/* Gradient blend at the bottom */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: darkMode
+              ? 'linear-gradient(to top, #121212 0%, transparent 50%)'
+              : 'linear-gradient(to top, #FDFBF7 0%, transparent 50%)'
+          }}
+        />
+      </div>
+
       {/* Container fitting both laptop large screen as well as mobile frames */}
-      <div className="w-full max-w-6xl mx-auto px-4 py-4 sm:py-8">
-        
+      <div className="w-full max-w-6xl mx-auto px-4 py-4 sm:py-8 -mt-16 relative z-10">
+
         {/* Main Grid Layout - Dual-column on desktop, Flowing column on mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          
+
           {/* LEFT COLUMN: BRANDING, STATUS, AND PERMANENT DOCKED LOGISTICS ON LAPTOPS */}
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-8">
-            
+
             {/* Header / Info Panel Card */}
             <div className={`border rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,109,119,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-neutral-200/50 dark:border-emerald-950/40 ${c.card} transition-colors duration-300`}>
               {/* Backlight top strip */}
               <div className="h-2 bg-gradient-to-r from-[#006D77] via-[#D4AF37] to-[#83C5BE]" />
-              
+
               <div className="p-6 space-y-5">
                 {/* Branding and Dark Mode Switch */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3.5">
                     <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#006D77] dark:bg-[#005a63] text-white shadow-md shadow-teal-700/10 shrink-0 border border-teal-400/20 relative overflow-hidden group">
                       <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent opacity-40" />
-                      <Compass className="w-6 h-6 text-[#D4AF37] stroke-[1.8]" />
+                      <img src={LogoImg} alt="Kudla Explorer Logo" className="w-8 h-8 object-contain relative z-10" />
                     </div>
                     <div>
                       <h1 className="text-xl font-bold tracking-tight font-serif text-[#006D77] dark:text-[#83C5BE] leading-none flex items-center gap-1">
@@ -211,7 +231,7 @@ export default function App() {
                       Journey Pulse
                     </span>
                     {stats.percent > 0 && (
-                      <button 
+                      <button
                         onClick={resetProgress}
                         className="text-xs font-bold text-[#006D77] dark:text-[#83C5BE] hover:underline flex items-center space-x-1"
                         title="Reset all progress"
@@ -245,33 +265,33 @@ export default function App() {
                           </radialGradient>
                         </defs>
                         {/* Background track circle */}
-                        <circle 
-                          cx="32" 
-                          cy="32" 
-                          r="26" 
-                          fill="transparent" 
-                          stroke={darkMode ? "#1F2522" : "#F4ECE4"} 
-                          strokeWidth="5" 
+                        <circle
+                          cx="32"
+                          cy="32"
+                          r="26"
+                          fill="transparent"
+                          stroke={darkMode ? "#1F2522" : "#F4ECE4"}
+                          strokeWidth="5"
                         />
                         {/* Dynamic colorful path */}
-                        <circle 
-                          cx="32" 
-                          cy="32" 
-                          r="26" 
-                          fill="transparent" 
-                          stroke="url(#conciergeTeal)" 
-                          strokeWidth="5" 
+                        <circle
+                          cx="32"
+                          cy="32"
+                          r="26"
+                          fill="transparent"
+                          stroke="url(#conciergeTeal)"
+                          strokeWidth="5"
                           strokeLinecap="round"
                           strokeDasharray={2 * Math.PI * 26}
                           strokeDashoffset={2 * Math.PI * 26 * (1 - stats.percent / 100)}
                           className="transition-all duration-700 ease-out"
                         />
                         {/* Subtle gloss overlay */}
-                        <circle 
-                          cx="32" 
-                          cy="32" 
-                          r="26" 
-                          fill="url(#metallicReflection)" 
+                        <circle
+                          cx="32"
+                          cy="32"
+                          r="26"
+                          fill="url(#metallicReflection)"
                           stroke="transparent"
                         />
                       </svg>
@@ -298,7 +318,7 @@ export default function App() {
                   <Car className="w-4 h-4" />
                   <span>Rickshaws & Weather</span>
                 </h3>
-                
+
                 {/* Auto Rickshaw Guide */}
                 <div className="space-y-4">
                   <div className={`p-4 rounded-xl ${c.accent} border-2 border-[#D1D1D1] dark:border-[#333333] relative overflow-hidden`}>
@@ -355,11 +375,10 @@ export default function App() {
                       key={cat}
                       type="button"
                       onClick={() => setActivePhraseCategory(cat)}
-                      className={`px-3 py-1.5 text-[9.5px] font-black uppercase tracking-wider rounded-lg transition-all border outline-none duration-150 ${
-                        activePhraseCategory === cat
-                          ? 'bg-[#006D77] dark:bg-[#4A909E] text-white border-transparent shadow-sm'
-                          : `bg-transparent hover:bg-black/5 dark:hover:bg-white/5 border-neutral-200 dark:border-neutral-800 text-gray-500`
-                      }`}
+                      className={`px-3 py-1.5 text-[9.5px] font-black uppercase tracking-wider rounded-lg transition-all border outline-none duration-150 ${activePhraseCategory === cat
+                        ? 'bg-[#006D77] dark:bg-[#4A909E] text-white border-transparent shadow-sm'
+                        : `bg-transparent hover:bg-black/5 dark:hover:bg-white/5 border-neutral-200 dark:border-neutral-800 text-gray-500`
+                        }`}
                     >
                       {cat.split(' & ')[0]}
                     </button>
@@ -409,7 +428,7 @@ export default function App() {
 
           {/* RIGHT COLUMN: ITINERARY TIMELINE & DYNAMIC CONTROLS */}
           <div className="lg:col-span-8 space-y-6">
-            
+
             {/* Beautiful Custom Info Box for the Temple Morning Starts with Warm Deep Accents */}
             <div className={`p-5 border-2 rounded-3xl flex flex-col sm:flex-row items-center sm:items-start gap-4 transition-all duration-300 bg-gradient-to-br from-[#FFF9F2] via-white to-[#FDF8F3] dark:from-[#231C13] dark:via-[#1A201C] dark:to-[#121513] border-amber-500/30 dark:border-amber-950/45 shadow-xl shadow-amber-900/5`}>
               <div className="shrink-0">
@@ -427,7 +446,7 @@ export default function App() {
                   <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20" />
                 </div>
               </div>
-              
+
               <div className="space-y-2 text-center sm:text-left flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                   <h3 className="font-serif font-black text-[18px] text-amber-800 dark:text-[#E9D7C1] tracking-tight">
@@ -447,7 +466,7 @@ export default function App() {
 
             {/* Day switch indicator with Refined Typography and Sleek Toggle */}
             <div className={`border-2 rounded-2xl p-5 md:p-6 ${c.card} flex flex-col md:flex-row items-center justify-between gap-5 shadow-[0_4px_6px_rgba(0,0,0,0.1)] transition-all`}>
-              
+
               <div className="flex flex-col text-center md:text-left">
                 <span className="text-[12px] font-sans tracking-widest text-[#006D77] dark:text-[#E9D7C1] uppercase font-black">
                   Active Adventure Roadmap
@@ -461,21 +480,19 @@ export default function App() {
               <div className="w-full md:w-auto flex bg-neutral-100 dark:bg-neutral-800/40 p-1.5 rounded-xl border border-neutral-200/40 dark:border-neutral-800" id="day-switcher-responsive">
                 <button
                   onClick={() => setActiveDay('day1')}
-                  className={`relative flex-1 md:flex-none px-6 py-2.5 text-xs font-black rounded-xl transition-all duration-300 outline-none select-none flex items-center justify-center space-x-1 ${
-                    activeDay === 'day1' 
-                      ? 'text-gray-950 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 shadow-[0_4px_15px_rgba(212,175,55,0.3)] border border-amber-300/40 relative overflow-hidden font-serif' 
-                      : 'text-[#4A4A4A] dark:text-gray-400 hover:text-gray-200 bg-transparent font-sans'
-                  }`}
+                  className={`relative flex-1 md:flex-none px-6 py-2.5 text-xs font-black rounded-xl transition-all duration-300 outline-none select-none flex items-center justify-center space-x-1 ${activeDay === 'day1'
+                    ? 'text-gray-950 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 shadow-[0_4px_15px_rgba(212,175,55,0.3)] border border-amber-300/40 relative overflow-hidden font-serif'
+                    : 'text-[#4A4A4A] dark:text-gray-400 hover:text-gray-200 bg-transparent font-sans'
+                    }`}
                 >
                   <span className="relative z-10">Saturday</span>
                 </button>
                 <button
                   onClick={() => setActiveDay('day2')}
-                  className={`relative flex-1 md:flex-none px-6 py-2.5 text-xs font-black rounded-xl transition-all duration-300 outline-none select-none flex items-center justify-center space-x-1 ${
-                    activeDay === 'day2' 
-                      ? 'text-gray-950 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 shadow-[0_4px_15px_rgba(212,175,55,0.3)] border border-amber-300/40 relative overflow-hidden font-serif' 
-                      : 'text-[#4A4A4A] dark:text-gray-400 hover:text-gray-200 bg-transparent font-sans'
-                  }`}
+                  className={`relative flex-1 md:flex-none px-6 py-2.5 text-xs font-black rounded-xl transition-all duration-300 outline-none select-none flex items-center justify-center space-x-1 ${activeDay === 'day2'
+                    ? 'text-gray-950 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 shadow-[0_4px_15px_rgba(212,175,55,0.3)] border border-amber-300/40 relative overflow-hidden font-serif'
+                    : 'text-[#4A4A4A] dark:text-gray-400 hover:text-gray-200 bg-transparent font-sans'
+                    }`}
                 >
                   <span className="relative z-10">Sunday</span>
                 </button>
@@ -506,7 +523,7 @@ export default function App() {
                       >
                         {/* Bullet */}
                         <span className="absolute left-[24px] flex items-center justify-center w-3 h-3 rounded-full bg-[#D4AF37] border-2 border-white dark:border-[#1E1E1E] shadow-sm" />
-                        
+
                         <div className={`px-4 py-2 rounded-xl text-xs font-bold text-[#D4AF37] uppercase tracking-wider font-mono flex items-center space-x-2 border-2 border-[#D1D1D1] dark:border-[#333333] ${darkMode ? 'bg-[#1E1E1E]' : 'bg-white'}`}>
                           <Navigation className="rotate-45 w-3.5 h-3.5 text-[#D4AF37]" />
                           <span>{item.time} • {item.shortDescription}</span>
@@ -524,18 +541,16 @@ export default function App() {
                       exit={{ opacity: 0, scale: 0.98, y: -20 }}
                       transition={{ duration: 0.3, delay: index * 0.04 }}
                       id={item.id}
-                      className={`relative mb-6 ml-14 group transition-all duration-300 ${
-                        isVisited ? 'opacity-40 grayscale-[15%]' : ''
-                      }`}
+                      className={`relative mb-6 ml-14 group transition-all duration-300 ${isVisited ? 'opacity-40 grayscale-[15%]' : ''
+                        }`}
                     >
                       {/* Interactive Floating Checklist Toggle Badge on Timeline Line */}
                       <button
                         onClick={(e) => toggleVisited(item.id, e)}
-                        className={`absolute -left-[42px] top-4 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all shadow-sm ${
-                          isVisited 
-                            ? 'bg-[#006D77] border-2 border-[#006D77] text-white' 
-                            : 'bg-white dark:bg-[#1E1E1E] border-2 border-[#A0A0A0] text-[#A0A0A0] hover:border-[#006D77] hover:text-[#006D77]'
-                        }`}
+                        className={`absolute -left-[42px] top-4 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all shadow-sm ${isVisited
+                          ? 'bg-[#006D77] border-2 border-[#006D77] text-white'
+                          : 'bg-white dark:bg-[#1E1E1E] border-2 border-[#A0A0A0] text-[#A0A0A0] hover:border-[#006D77] hover:text-[#006D77]'
+                          }`}
                         title={isVisited ? 'Mark as active' : 'Mark as Visited'}
                       >
                         {isVisited ? (
@@ -546,13 +561,12 @@ export default function App() {
                       </button>
 
                       {/* Travel Itinerary Body Box */}
-                      <div 
+                      <div
                         onClick={() => toggleExpand(item.id)}
-                        className={`border-2 rounded-2xl cursor-pointer transition-all duration-200 overflow-hidden ${c.card} ${
-                          isExpanded 
-                            ? 'ring-2 ring-[#006D77]/40 border-[#006D77]' 
-                            : 'hover:border-neutral-400 dark:hover:border-neutral-600'
-                        }`}
+                        className={`border-2 rounded-2xl cursor-pointer transition-all duration-200 overflow-hidden ${c.card} ${isExpanded
+                          ? 'ring-2 ring-[#006D77]/40 border-[#006D77]'
+                          : 'hover:border-neutral-400 dark:hover:border-neutral-600'
+                          }`}
                       >
                         {/* Header Details */}
                         <div className="p-4 select-none">
@@ -560,7 +574,7 @@ export default function App() {
                             <span className="text-[14px] sm:text-[15px] font-black text-[#006D77] dark:text-[#D4AF37] uppercase tracking-wider font-mono">
                               {item.time} {item.id.includes('mangaladevi') || item.id.includes('kadri') ? '🌅 7 AM OPTIONAL' : ''}
                             </span>
-                            
+
                             {/* Checkbox text indicator */}
                             {isVisited && (
                               <span className="text-[10px] bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded font-black font-mono">
@@ -575,9 +589,8 @@ export default function App() {
                                 {getActivityIcon(item.type)}
                               </div>
                               <div>
-                                <h3 className={`font-serif text-[18px] sm:text-[20px] tracking-tight leading-snug ${
-                                  isVisited ? 'line-through text-neutral-400 dark:text-neutral-500 font-bold' : 'font-black text-[#212121] dark:text-[#F5F5F5]'
-                                }`}>
+                                <h3 className={`font-serif text-[18px] sm:text-[20px] tracking-tight leading-snug ${isVisited ? 'line-through text-neutral-400 dark:text-neutral-500 font-bold' : 'font-black text-[#212121] dark:text-[#F5F5F5]'
+                                  }`}>
                                   {item.title}
                                 </h3>
                                 {item.subtitle && (
@@ -587,7 +600,7 @@ export default function App() {
                                 )}
                               </div>
                             </div>
-                            
+
                             <div className="text-[#006D77]/60 dark:text-gray-400 mt-1 shrink-0 group-hover:text-[#D4AF37] transition-colors">
                               {isExpanded ? (
                                 <ChevronUp className="w-5 h-5 stroke-[2.5]" />
@@ -614,16 +627,15 @@ export default function App() {
                               transition={{ duration: 0.25 }}
                               className="overflow-hidden border-t-2 border-[#D1D1D1] dark:border-[#333333] bg-gradient-to-b from-transparent to-[#FDF8F3]/5"
                             >
-                              
+
                               {/* Visual photo attachment */}
                               {item.image && (
                                 <div className="relative h-48 w-full bg-black/10 flex items-center justify-center overflow-hidden">
                                   <img
                                     src={item.image}
                                     alt={item.title}
-                                    className={`w-full h-full object-cover transition-all duration-300 ${
-                                      isVisited ? 'grayscale opacity-60 scale-100' : 'group-hover:scale-102 duration-700'
-                                    }`}
+                                    className={`w-full h-full object-cover transition-all duration-300 ${isVisited ? 'grayscale opacity-60 scale-100' : 'group-hover:scale-102 duration-700'
+                                      }`}
                                     loading="lazy"
                                     referrerPolicy="no-referrer"
                                   />
@@ -656,7 +668,7 @@ export default function App() {
                                         </div>
                                       </div>
                                     </div>
-                                    
+
                                     <a
                                       href={item.mapUrl}
                                       target="_blank"
@@ -684,7 +696,7 @@ export default function App() {
                                       <span>Navigate Route Map</span>
                                     </a>
                                   )}
-                                  
+
                                   {item.additionalLinkText && item.additionalLinkUrl && (
                                     <a
                                       href={item.additionalLinkUrl}
@@ -768,10 +780,10 @@ export default function App() {
                 transition={{ type: 'spring', damping: 25, stiffness: 220 }}
                 className={`fixed bottom-0 left-0 right-0 max-h-[85%] rounded-t-3xl shadow-2xl z-50 flex flex-col overflow-hidden border-t ${c.border} ${darkMode ? 'bg-[#1A201C] text-white' : 'bg-white text-gray-800'}`}
               >
-                
+
                 {/* Visual drag handle top segment */}
-                <div 
-                  className="py-3 flex justify-center items-center cursor-pointer border-b border-gray-500/10" 
+                <div
+                  className="py-3 flex justify-center items-center cursor-pointer border-b border-gray-500/10"
                   onClick={() => setIsLogisticsOpen(false)}
                 >
                   <div className="w-12 h-1.5 bg-gray-300 dark:bg-gray-700 rounded-full" />
@@ -792,7 +804,7 @@ export default function App() {
                       </p>
                     </div>
                   </div>
-                  
+
                   <button
                     onClick={() => setIsLogisticsOpen(false)}
                     className="p-1 rounded-full bg-black/10 dark:bg-white/10 text-gray-400 hover:text-white transition-all"
@@ -805,33 +817,30 @@ export default function App() {
                 <div className={`px-5 py-3 border-b border-gray-500/10 flex gap-2 ${darkMode ? 'bg-[#121513]' : 'bg-white'}`}>
                   <button
                     onClick={() => setLogisticsTab('auto')}
-                    className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1 ${
-                      logisticsTab === 'auto'
-                        ? 'bg-[#006D77] text-white shadow-sm'
-                        : `text-gray-400 border ${c.border}`
-                    }`}
+                    className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1 ${logisticsTab === 'auto'
+                      ? 'bg-[#006D77] text-white shadow-sm'
+                      : `text-gray-400 border ${c.border}`
+                      }`}
                   >
                     <Car className="w-3.5 h-3.5" />
                     <span>Autos</span>
                   </button>
                   <button
                     onClick={() => setLogisticsTab('weather')}
-                    className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1 ${
-                      logisticsTab === 'weather'
-                        ? 'bg-[#006D77] text-white shadow-sm'
-                        : `text-gray-400 border ${c.border}`
-                    }`}
+                    className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1 ${logisticsTab === 'weather'
+                      ? 'bg-[#006D77] text-white shadow-sm'
+                      : `text-gray-400 border ${c.border}`
+                      }`}
                   >
                     <Sun className="w-3.5 h-3.5" />
                     <span>Weather</span>
                   </button>
                   <button
                     onClick={() => setLogisticsTab('phrases')}
-                    className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1 ${
-                      logisticsTab === 'phrases'
-                        ? 'bg-[#006D77] text-white shadow-sm'
-                        : `text-gray-400 border ${c.border}`
-                    }`}
+                    className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all flex items-center justify-center space-x-1 ${logisticsTab === 'phrases'
+                      ? 'bg-[#006D77] text-white shadow-sm'
+                      : `text-gray-400 border ${c.border}`
+                      }`}
                   >
                     <Languages className="w-3.5 h-3.5" />
                     <span>Translator</span>
@@ -840,9 +849,9 @@ export default function App() {
 
                 {/* Panel Drawer content wrapper */}
                 <div className="flex-1 overflow-y-auto p-5 space-y-4">
-                  
+
                   {logisticsTab === 'auto' && (
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="space-y-4 text-xs"
@@ -874,7 +883,7 @@ export default function App() {
                   )}
 
                   {logisticsTab === 'weather' && (
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="space-y-4 text-xs"
@@ -909,7 +918,7 @@ export default function App() {
                   )}
 
                   {logisticsTab === 'phrases' && (
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="space-y-4"
@@ -928,11 +937,10 @@ export default function App() {
                             key={cat}
                             type="button"
                             onClick={() => setActivePhraseCategory(cat)}
-                            className={`snap-center shrink-0 px-3.5 py-2 text-[10px] font-black uppercase tracking-wider rounded-xl transition-all border outline-none ${
-                              activePhraseCategory === cat
-                                ? 'bg-[#006D77] dark:bg-[#4A909E] text-white border-transparent shadow-sm'
-                                : `bg-black/5 dark:bg-white/5 border-neutral-200 dark:border-neutral-800 text-gray-400`
-                            }`}
+                            className={`snap-center shrink-0 px-3.5 py-2 text-[10px] font-black uppercase tracking-wider rounded-xl transition-all border outline-none ${activePhraseCategory === cat
+                              ? 'bg-[#006D77] dark:bg-[#4A909E] text-white border-transparent shadow-sm'
+                              : `bg-black/5 dark:bg-white/5 border-neutral-200 dark:border-neutral-800 text-gray-400`
+                              }`}
                           >
                             {cat.split(' & ')[0]}
                           </button>

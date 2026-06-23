@@ -48,7 +48,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Bolara, Mangalore',
       shortDescription: 'Witness early morning rituals at the 9th-century temple that named the city.',
       description: 'Start your journey at the divine Mangaladevi Temple. Built in Kerala-style wooden architecture by the Alupa dynasty, this powerful shrine dedicated to Shakti/Mangaladevi defines the spiritual core and is the namesake of Mangalore.',
-      image: '/src/assets/images/mangaladevi_temple_1782125889224.jpg',
+      image: '/src/assets/images/Mangaladevi-temple.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Mangaladevi+Temple+Mangalore',
       additionalLinkText: 'Temple Legend & Timings',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Mangaladevi+Temple+Mangalore'
@@ -58,7 +58,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       time: '08:00 AM - 08:20 AM',
       type: 'buffer',
       title: 'Transit Buffer',
-      shortDescription: '20 min auto connection',
+      shortDescription: '20 min auto connection (Pandeshwara railway gate warning)',
       description: 'Hop on a clean, metered auto from Bolara up towards Car Street for breakfast.',
       isBuffer: true
     },
@@ -70,7 +70,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'New Taj Mahal Cafe (Car Street)',
       shortDescription: 'Sweet banana-infused buns served hot with coconut chutney & potato sagu.',
       description: 'Savor fluffy, sweet banana-infused Mangalore Buns (Bajjis)—an ultimate coastal breakfast classic. Pair it with hot filter coffee or sweet tea in this iconic, centuries-old GSB heritage cafe.',
-      image: '/src/assets/images/mangalore_buns_1782125238049.jpg',
+      image: '/src/assets/images/Mangalore-buns.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=New+Taj+Mahal+Cafe+Car+Street+Mangalore',
       additionalLinkText: 'View Popular Menu',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=New+Taj+Mahal+Cafe+Car+Street+Mangalore'
@@ -92,7 +92,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Colaco Hill Road',
       shortDescription: 'Marvel at exquisite 19th-century oil-on-canvas ceilings comparable to the Sistine Chapel.',
       description: 'Step into a world-class historical gem. Commissioned in 1899, the walls are entirely adorned with majestic fresco and canvas paintings by Italian artist Brother Antonio Moscheni, illustrating life stories of Ignatius of Loyola and Aloysius Gonzaga.',
-      image: '/src/assets/images/st_aloysius_chapel_1782125259918.jpg',
+      image: '/src/assets/images/Aloysius-chapel.png',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=St.+Aloysius+Chapel+Mangalore',
       additionalLinkText: 'Visitor Art Guide',
       additionalLinkUrl: 'https://staloysiuschapel.in'
@@ -111,7 +111,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       time: '11:30 AM - 01:00 PM',
       type: 'food',
       title: 'Epicurean Seafood Lunch',
-      subtitle: 'Giri Manya\'s (Bunder)',
+      subtitle: 'Giri Manja\'s (Bunder)',
       shortDescription: 'Legendary seafood eatery serving hot Anjal fish fry and curry.',
       description: 'Enter a heritage house tucked into Bunder lanes that serves Mangalore\'s absolute finest seafood. Taste the incredible pan-fried Anjal (Seer Fish) or Pomfret dressed in slow-roasted home-made masalas, served with boiled red rice, local curry, and buttermilk.',
       image: '/src/assets/images/ghee_roast_feast_1782125306639.jpg',
@@ -136,7 +136,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Boloor Jetty',
       shortDescription: 'Explore Tipu Sultan\'s 1784 defensive watchtower and cross the river by ferry.',
       description: 'Climb the black stone watchtower built in 1784 to guard the Gurupura river from British naval ships. Afterwards, climb onto the classic wooden passenger ferry to sail across the scenic, palm-fringed backwater to the beach head.',
-      image: '/src/assets/images/sultan_battery_1782125275296.jpg',
+      image: '/src/assets/images/Sulthan-Bathery.png',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sultan+Battery+Mangalore',
       additionalLinkText: 'Ferry Timing Guide',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Sultan+Battery+Mangalore'
@@ -158,7 +158,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Tannirbhavi spit',
       shortDescription: 'Relax in tall pine groves and enjoy a stellar Arabian Sea sunset.',
       description: 'Lounge in the cool shade of coastal pine forests flanking pristine sands. Walk along the broad, safe coastline, witness a majestic sunset over the Arabian sea, and grab a packet of spicy Charmuri (tasty puffed rice salad) from local stalls.',
-      image: '/src/assets/images/tannirbhavi_sunset_1782125291381.jpg',
+      image: '/src/assets/images/Tannirbavi-beach.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tannirbhavi+Beach+Mangalore',
       additionalLinkText: 'Beach Safety Rules',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Tannirbhavi+Beach+Mangalore'
@@ -195,7 +195,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Kadri Hills, Mangalore',
       shortDescription: 'Explore the ancient 10th-century cave channels and the natural fresh hot water lagoons.',
       description: 'Start day 2 at Kadri hills, home to the centuries-old sanctuary of Kadri Manjunatha. Observe the stunning stone-crafted ponds fed continuously by pure mountain water springs (the Gomukhas) and see legendary statues dating back to Buddhist Vajrayana roots.',
-      image: '/src/assets/images/kadri_temple_1782125908110.jpg',
+      image: '/src/assets/images/Kadri-temple.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kadri+Manjunatha+Temple+Mangalore',
       additionalLinkText: 'Spring Water Wonders',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Kadri+Manjunatha+Temple+Mangalore'
@@ -217,7 +217,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Hotel Ayodhya',
       shortDescription: 'Traditional GSB breakfast with jackfruit leaf idlis & fluffy bondas.',
       description: 'Sink your teeth into authentic Goli Baje (crisp ginger-chili local flour fritters) and Kottige (jackfruit leaf-steamed idlis). Best washed down with a glass of piping hot sweet ginger tea or rich chicory filter coffee.',
-      image: '/src/assets/images/mangalore_buns_1782125238049.jpg',
+      image: '/src/assets/images/Golibaje.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Ayodhya+Mangalore',
       additionalLinkText: 'View Daily Specials',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Ayodhya+Mangalore'
@@ -239,7 +239,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Kudroli',
       shortDescription: 'Admire the radiant golden gopuram and serene spiritual fountains.',
       description: 'Find peace in this modern marvel. Rebuilt in an elegant Chola-style layout with towering golden domes (gopurams) and water fountains, it was founded by great social reformer Narayana Guru to promote casteless and unified worship.',
-      image: '/src/assets/images/kudroli_temple_1782125326185.jpg',
+      image: '/src/assets/images/Kudroli-temple.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Kudroli+Gokarnanatha+Temple+Mangalore',
       additionalLinkText: 'Temple Dress Code Info',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Kudroli+Gokarnanatha+Temple+Mangalore'
@@ -261,7 +261,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Machali Restaurant (or Maharaja Restaurant)',
       shortDescription: 'Legendary chicken/paneer ghee roast served with soft lacy neer dosa.',
       description: 'Feast upon Kundapur Ghee Roast: choice chicken cuts or fresh cottage cheese pan-charred in an ancient red masala heavy with dry chilies, coriander, tamarind, and a heavy ladle of thick, rich clarified ghee butter. Eat with soft paper-thin Neer Dosas.',
-      image: '/src/assets/images/ghee_roast_feast_1782125306639.jpg',
+      image: '/src/assets/images/Giri-Manjas.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Machali+Restaurant+Mangalore',
       additionalLinkText: 'View Full Seafood Rates',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Machali+Restaurant+Mangalore'
@@ -283,7 +283,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Someshwar',
       shortDescription: 'Gaze at the massive sacred volcanic sea rocks and cliffside temple.',
       description: 'Marvel at "Rudra Shile"—enormous pre-historical granite boulders protruding boldly into crashing ocean surf. Visit the ancient Somanatheshwara Temple atop the green cliff for sweeping, long-distance vistas of the endless blue coastline.',
-      image: 'https://picsum.photos/seed/someshwara/800/600',
+      image: '/src/assets/images/Someshwara-beach.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Someshwara+Beach+Mangalore',
       additionalLinkText: 'Temple Legend & History',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Someshwara+Beach+Mangalore'
@@ -305,7 +305,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Surathkal',
       shortDescription: 'Ascend the tall red-striped lighthouse and walk on pristine rocky beaches.',
       description: 'Ascend the winding steps of the iconic Surathkal Lighthouse for a beautiful panoramic coastal sunrise/sunset horizon views. Stroll along the rocky beach where fresh sea shells accumulate beneath crashing waves.',
-      image: 'https://picsum.photos/seed/lighthouse/800/600',
+      image: '/src/assets/images/Surathkal-LH.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Surathkal+Lighthouse+Mangalore',
       additionalLinkText: 'Lighthouse Timings',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Surathkal+Lighthouse+Mangalore'
@@ -327,7 +327,7 @@ export const ITINERARY_DATA: Record<'day1' | 'day2', ItineraryItem[]> = {
       subtitle: 'Maharaja Family Restaurant (Balmatta)',
       shortDescription: 'A majestic parting dinner of rich Ghee Roasts and fluffy Neer Dosas.',
       description: 'Wrap up your high-energy 48 hours with a grand meal under the stars at Balmatta. Reflect on your Mangalorean adventure over local ghee roast, squid chilly, mutton pepper dry, paneer ghee roast, and thin, pillowy soft local rice crêpes.',
-      image: 'https://picsum.photos/seed/maharaja/800/600',
+      image: '/src/assets/images/gheeroast.jpg',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Maharaja+Restaurant+Mangalore',
       additionalLinkText: 'Balmatta Dinner Map',
       additionalLinkUrl: 'https://www.google.com/maps/search/?api=1&query=Maharaja+Restaurant+Mangalore'
@@ -349,93 +349,93 @@ export const LOGISTICS_TIPS: LogisticsTips = {
     hydrationTip: 'Enjoy super fresh tender coconuts (known as Tulu "Bonda") available at street-side stalls for ~₹45 for instantaneous rehydration!'
   },
   phrases: [
-  {
-    english: 'Thank you very much',
-    tulu: 'Jinja Solmelu',
-    kannada: 'Tumbaa Dhanyavadagalu',
-    malayalam: 'Valare Nanni',
-    pronunciation: 'Jin-ja Sol-meh-loo',
-    category: 'Greetings & Essentials'
-  },
-  {
-    english: 'How are you?',
-    tulu: 'Encha ullar?',
-    kannada: 'Hegiddeera?',
-    malayalam: 'Sugamano?',
-    pronunciation: 'En-cha ool-lar',
-    category: 'Greetings & Essentials'
-  },
-  {
-    english: 'Local city name',
-    tulu: 'Kudla',
-    kannada: 'Mangalooru',
-    malayalam: 'Mangalapuram',
-    pronunciation: 'Kood-la',
-    category: 'Greetings & Essentials'
-  },
-  {
-    english: 'Put the meter (fare)',
-    tulu: 'Meter paadle',
-    kannada: 'Meter haaki',
-    malayalam: 'Meter idoo',
-    pronunciation: 'Mee-ter paad-le',
-    category: 'Transportation & Navigation'
-  },
-  {
-    english: 'Where is this place?',
-    tulu: 'Ee jaaga olundu?',
-    kannada: 'Ee jaaga ellide?',
-    malayalam: 'Ee sthalam evideya?',
-    pronunciation: 'Ee jaa-ga ol-un-doo',
-    category: 'Transportation & Navigation'
-  },
-  {
-    english: 'Stop here / Slow down',
-    tulu: 'Mulpa unthaale',
-    kannada: 'Illi nillisi',
-    malayalam: 'Ivide nirthoo',
-    pronunciation: 'Mul-pa oon-thaa-le',
-    category: 'Transportation & Navigation'
-  },
-  {
-    english: 'Is this food very spicy?',
-    tulu: 'Undu vanas mast kaara unda?',
-    kannada: 'Ee oota tumbaa khara ideya?',
-    malayalam: 'Ee bhakshanam nalla erivulla aano?',
-    pronunciation: 'Oon-doo va-nas mast kaa-ra oon-da',
-    category: 'Dining & Ordering'
-  },
-  {
-    english: 'Give me tender coconut water',
-    tulu: 'Enk bonda korle',
-    kannada: 'Nange elneeru kodi',
-    malayalam: 'Enikku karikkin vellam tharoo',
-    pronunciation: 'Yenk bon-da kor-le',
-    category: 'Dining & Ordering'
-  },
-  {
-    english: 'No ice, clean water please',
-    tulu: 'Ice paadodchi, neer korle',
-    kannada: 'Ice beda, neeru kodi',
-    malayalam: 'Ice venda, vellam tharoo',
-    pronunciation: 'Ice paa-dod-chi, neer kor-le',
-    category: 'Dining & Ordering'
-  },
-  {
-    english: 'Please help me',
-    tulu: 'Enk saaya malpule',
-    kannada: 'Dayavittu sahaya maadi',
-    malayalam: 'Enne onnu sahayikkyoo',
-    pronunciation: 'Yenk saa-ya mal-poo-le',
-    category: 'Emergency & Assistance'
-  },
-  {
-    english: 'Where is the medical store?',
-    tulu: 'Medical store olundu?',
-    kannada: 'Hathrada medical shop ellide?',
-    malayalam: 'Aduthulla medical shop evideya?',
-    pronunciation: 'Med-i-cal store ol-un-doo',
-    category: 'Emergency & Assistance'
-  }
-]
+    {
+      english: 'Thank you very much',
+      tulu: 'Jinja Solmelu',
+      kannada: 'Tumbaa Dhanyavadagalu',
+      malayalam: 'Valare Nanni',
+      pronunciation: 'Jin-ja Sol-meh-loo',
+      category: 'Greetings & Essentials'
+    },
+    {
+      english: 'How are you?',
+      tulu: 'Encha ullar?',
+      kannada: 'Hegiddeera?',
+      malayalam: 'Sugamano?',
+      pronunciation: 'En-cha ool-lar',
+      category: 'Greetings & Essentials'
+    },
+    {
+      english: 'Local city name',
+      tulu: 'Kudla',
+      kannada: 'Mangalooru',
+      malayalam: 'Mangalapuram',
+      pronunciation: 'Kood-la',
+      category: 'Greetings & Essentials'
+    },
+    {
+      english: 'Put the meter (fare)',
+      tulu: 'Meter paadle',
+      kannada: 'Meter haaki',
+      malayalam: 'Meter idoo',
+      pronunciation: 'Mee-ter paad-le',
+      category: 'Transportation & Navigation'
+    },
+    {
+      english: 'Where is this place?',
+      tulu: 'Ee jaaga olundu?',
+      kannada: 'Ee jaaga ellide?',
+      malayalam: 'Ee sthalam evideya?',
+      pronunciation: 'Ee jaa-ga ol-un-doo',
+      category: 'Transportation & Navigation'
+    },
+    {
+      english: 'Stop here / Slow down',
+      tulu: 'Mulpa unthaale',
+      kannada: 'Illi nillisi',
+      malayalam: 'Ivide nirthoo',
+      pronunciation: 'Mul-pa oon-thaa-le',
+      category: 'Transportation & Navigation'
+    },
+    {
+      english: 'Is this food very spicy?',
+      tulu: 'Undu vanas mast kaara unda?',
+      kannada: 'Ee oota tumbaa khara ideya?',
+      malayalam: 'Ee bhakshanam nalla erivulla aano?',
+      pronunciation: 'Oon-doo va-nas mast kaa-ra oon-da',
+      category: 'Dining & Ordering'
+    },
+    {
+      english: 'Give me tender coconut water',
+      tulu: 'Enk bonda korle',
+      kannada: 'Nange elneeru kodi',
+      malayalam: 'Enikku karikkin vellam tharoo',
+      pronunciation: 'Yenk bon-da kor-le',
+      category: 'Dining & Ordering'
+    },
+    {
+      english: 'No ice, clean water please',
+      tulu: 'Ice paadodchi, neer korle',
+      kannada: 'Ice beda, neeru kodi',
+      malayalam: 'Ice venda, vellam tharoo',
+      pronunciation: 'Ice paa-dod-chi, neer kor-le',
+      category: 'Dining & Ordering'
+    },
+    {
+      english: 'Please help me',
+      tulu: 'Enk saaya malpule',
+      kannada: 'Dayavittu sahaya maadi',
+      malayalam: 'Enne onnu sahayikkyoo',
+      pronunciation: 'Yenk saa-ya mal-poo-le',
+      category: 'Emergency & Assistance'
+    },
+    {
+      english: 'Where is the medical store?',
+      tulu: 'Medical store olundu?',
+      kannada: 'Hathrada medical shop ellide?',
+      malayalam: 'Aduthulla medical shop evideya?',
+      pronunciation: 'Med-i-cal store ol-un-doo',
+      category: 'Emergency & Assistance'
+    }
+  ]
 };
