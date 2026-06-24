@@ -32,7 +32,7 @@ export default function App() {
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
   const [visitedItems, setVisitedItems] = useState<Record<string, boolean>>(() => {
     try {
-      const saved = localStorage.getItem('kudla_explorer_visited');
+      const saved = localStorage.getItem('kudla_progress');
       return saved ? JSON.parse(saved) : {};
     } catch {
       return {};
@@ -55,7 +55,7 @@ export default function App() {
 
   // Sync visited to localStorage
   useEffect(() => {
-    localStorage.setItem('kudla_explorer_visited', JSON.stringify(visitedItems));
+    localStorage.setItem('kudla_progress', JSON.stringify(visitedItems));
   }, [visitedItems]);
 
   // Sync dark mode to localStorage and classList with exact requested palette
@@ -188,7 +188,7 @@ export default function App() {
               <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/70">Mangaluru · Coastal Karnataka</span>
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-black text-white leading-[1.1] tracking-tight drop-shadow-2xl">
-              Kudla <span className="italic font-light text-[#D4AF37]" style={{textShadow:'0 0 30px rgba(212,175,55,0.5)'}}>Weekend</span>
+              Kudla <span className="italic font-light text-[#D4AF37]" style={{ textShadow: '0 0 30px rgba(212,175,55,0.5)' }}>Weekend</span>
               <br />Explorer
             </h1>
             <p className="mt-3 text-white/60 text-sm sm:text-base font-medium max-w-md leading-relaxed">
@@ -215,7 +215,7 @@ export default function App() {
               className={`glass-card rounded-3xl overflow-hidden transition-colors duration-300`}
             >
               {/* Animated gradient top bar */}
-              <div className="h-1.5 animate-gradient" style={{background:'linear-gradient(90deg,#006D77,#D4AF37,#83C5BE,#006D77)',backgroundSize:'200% 100%'}} />
+              <div className="h-1.5 animate-gradient" style={{ background: 'linear-gradient(90deg,#006D77,#D4AF37,#83C5BE,#006D77)', backgroundSize: '200% 100%' }} />
 
               <div className="p-6 space-y-5">
                 {/* Logo row */}
@@ -288,7 +288,7 @@ export default function App() {
                           strokeDasharray={2 * Math.PI * 26}
                           strokeDashoffset={2 * Math.PI * 26 * (1 - stats.percent / 100)}
                           className="transition-all duration-700 ease-out"
-                          style={{filter:'drop-shadow(0 0 6px rgba(0,109,119,0.5))'}}
+                          style={{ filter: 'drop-shadow(0 0 6px rgba(0,109,119,0.5))' }}
                         />
                       </svg>
                       <span className="absolute text-[11px] font-black text-[#006D77] dark:text-[#83C5BE]">{stats.percent}%</span>
@@ -437,7 +437,7 @@ export default function App() {
               className="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-4"
             >
               <div className="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-tr from-amber-600 to-yellow-400 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20">
-                🌅
+                🕉️
               </div>
               <div className="text-center sm:text-left">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
@@ -480,11 +480,10 @@ export default function App() {
                   <button
                     key={day}
                     onClick={() => setActiveDay(day)}
-                    className={`relative flex-1 sm:flex-none px-6 py-2.5 text-xs font-bold rounded-lg transition-all duration-300 outline-none select-none ${
-                      activeDay === day
-                        ? 'bg-gradient-to-r from-[#006D77] to-[#009aaa] text-white shadow-lg shadow-teal-900/20'
-                        : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
-                    }`}
+                    className={`relative flex-1 sm:flex-none px-6 py-2.5 text-xs font-bold rounded-lg transition-all duration-300 outline-none select-none ${activeDay === day
+                      ? 'bg-gradient-to-r from-[#006D77] to-[#009aaa] text-white shadow-lg shadow-teal-900/20'
+                      : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
+                      }`}
                   >
                     {day === 'day1' ? '🌊 Saturday' : '🏛️ Sunday'}
                   </button>
@@ -536,11 +535,10 @@ export default function App() {
                       {/* Check badge */}
                       <button
                         onClick={(e) => toggleVisited(item.id, e)}
-                        className={`absolute -left-[42px] top-4 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all duration-300 ${
-                          isVisited
-                            ? 'bg-[#006D77] border-2 border-[#006D77] text-white shadow-lg shadow-teal-900/30'
-                            : 'bg-white dark:bg-[#1a1a1a] border-2 border-neutral-300 dark:border-neutral-700 text-neutral-400 hover:border-[#006D77] hover:text-[#006D77] hover:scale-110'
-                        }`}
+                        className={`absolute -left-[42px] top-4 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all duration-300 ${isVisited
+                          ? 'bg-[#006D77] border-2 border-[#006D77] text-white shadow-lg shadow-teal-900/30'
+                          : 'bg-white dark:bg-[#1a1a1a] border-2 border-neutral-300 dark:border-neutral-700 text-neutral-400 hover:border-[#006D77] hover:text-[#006D77] hover:scale-110'
+                          }`}
                         title={isVisited ? 'Mark as active' : 'Mark as visited'}
                       >
                         {isVisited ? <CheckCircle2 className="w-4 h-4 text-white" /> : <Circle className="w-3.5 h-3.5" />}
@@ -549,30 +547,29 @@ export default function App() {
                       {/* Card */}
                       <div
                         onClick={() => toggleExpand(item.id)}
-                        className={`glass-card card-lift rounded-2xl cursor-pointer overflow-hidden transition-all duration-200 ${
-                          isExpanded
-                            ? 'ring-2 ring-[#006D77]/30 shadow-xl shadow-teal-900/10'
-                            : ''
-                        }`}
+                        className={`glass-card card-lift rounded-2xl cursor-pointer overflow-hidden transition-all duration-200 ${isExpanded
+                          ? 'ring-2 ring-[#006D77]/30 shadow-xl shadow-teal-900/10'
+                          : ''
+                          }`}
                       >
                         {/* Header Details */}
                         <div className="p-4 select-none">
-                            <div className="flex items-center justify-between mb-2.5">
-                              <span className="text-[11px] sm:text-[12px] font-bold text-[#006D77] dark:text-[#D4AF37] uppercase tracking-[0.15em] font-mono bg-[#006D77]/8 dark:bg-[#D4AF37]/10 px-2.5 py-1 rounded-lg">
-                                {item.time}{item.id.includes('mangaladevi') || item.id.includes('kadri') ? ' · 🌅 7AM Optional' : ''}
+                          <div className="flex items-center justify-between mb-2.5">
+                            <span className="text-[11px] sm:text-[12px] font-bold text-[#006D77] dark:text-[#D4AF37] uppercase tracking-[0.15em] font-mono bg-[#006D77]/8 dark:bg-[#D4AF37]/10 px-2.5 py-1 rounded-lg">
+                              {item.time}{item.id.includes('mangaladevi') || item.id.includes('kadri') ? ' · 🌅 7AM Optional' : ''}
+                            </span>
+                            {isVisited && (
+                              <span className="text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-lg font-bold tracking-wider">
+                                ✓ Done
                               </span>
-                                     {isVisited && (
-                                <span className="text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-lg font-bold tracking-wider">
-                                  ✓ Done
-                                </span>
-                              )}
-                            </div>
+                            )}
+                          </div>
 
                           <div className="flex items-start justify-between">
-                              <div className="flex space-x-3 items-center mr-2">
-                                <div className="p-2 rounded-xl bg-[#006D77]/8 dark:bg-[#83C5BE]/8 shrink-0">
-                                  {getActivityIcon(item.type)}
-                                </div>
+                            <div className="flex space-x-3 items-center mr-2">
+                              <div className="p-2 rounded-xl bg-[#006D77]/8 dark:bg-[#83C5BE]/8 shrink-0">
+                                {getActivityIcon(item.type)}
+                              </div>
                               <div>
                                 <h3 className={`font-serif text-[18px] sm:text-[20px] tracking-tight leading-snug ${isVisited ? 'line-through text-neutral-400 dark:text-neutral-500 font-bold' : 'font-black text-[#212121] dark:text-[#F5F5F5]'
                                   }`}>
