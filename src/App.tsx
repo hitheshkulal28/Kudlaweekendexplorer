@@ -159,164 +159,164 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen ${c.bg} flex flex-col items-center justify-start transition-colors duration-300 antialiased selection:bg-[#EDC9AF] selection:text-[#333]`}>
+    <div className={`min-h-screen ${darkMode ? 'bg-[#0D0D0D] text-[#F5F5F5]' : 'bg-[#F8F6F2] text-[#212121]'} flex flex-col items-center justify-start transition-colors duration-500 antialiased selection:bg-[#EDC9AF] selection:text-[#333]`}>
 
-      {/* Hero Image Section */}
-      <div className="relative w-full h-[40vh] sm:h-[50vh] min-h-[300px]">
+      {/* ── HERO ── */}
+      <div className="relative w-full h-[55vh] sm:h-[65vh] min-h-[380px] overflow-hidden">
         <img
           src={MangaloreCityImg}
-          alt="Mangalore City"
-          className="w-full h-full object-cover"
+          alt="Aerial view of Mangalore City"
+          className="w-full h-full object-cover object-center scale-105"
+          style={{ imageRendering: 'crisp-edges' }}
         />
-        {/* Gradient blend at the bottom */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: darkMode
-              ? 'linear-gradient(to top, #121212 0%, transparent 50%)'
-              : 'linear-gradient(to top, #FDFBF7 0%, transparent 50%)'
-          }}
-        />
+        {/* Cinematic overlay */}
+        <div className="hero-overlay absolute inset-0" />
+
+        {/* Hero text */}
+        <div className="absolute inset-0 flex flex-col justify-end pb-10 sm:pb-14 px-5 sm:px-10 z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-3xl"
+          >
+            <div className="flex items-center gap-2 mb-3">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white/70">Mangaluru · Coastal Karnataka</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-black text-white leading-[1.1] tracking-tight drop-shadow-2xl">
+              Kudla <span className="italic font-light text-[#D4AF37]" style={{textShadow:'0 0 30px rgba(212,175,55,0.5)'}}>Weekend</span>
+              <br />Explorer
+            </h1>
+            <p className="mt-3 text-white/60 text-sm sm:text-base font-medium max-w-md leading-relaxed">
+              Your 48-hour coastal guide — temples, beaches, bites &amp; beyond.
+            </p>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Container fitting both laptop large screen as well as mobile frames */}
-      <div className="w-full max-w-6xl mx-auto px-4 py-4 sm:py-8 -mt-16 relative z-10">
+      {/* Container */}
+      <div className="w-full max-w-6xl mx-auto px-4 py-6 sm:py-10 -mt-6 relative z-10">
 
         {/* Main Grid Layout - Dual-column on desktop, Flowing column on mobile */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-          {/* LEFT COLUMN: BRANDING, STATUS, AND PERMANENT DOCKED LOGISTICS ON LAPTOPS */}
-          <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-8">
+          {/* LEFT COLUMN */}
+          <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-6">
 
-            {/* Header / Info Panel Card */}
-            <div className={`border rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,109,119,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border-neutral-200/50 dark:border-emerald-950/40 ${c.card} transition-colors duration-300`}>
-              {/* Backlight top strip */}
-              <div className="h-2 bg-gradient-to-r from-[#006D77] via-[#D4AF37] to-[#83C5BE]" />
+            {/* Branding Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className={`glass-card rounded-3xl overflow-hidden transition-colors duration-300`}
+            >
+              {/* Animated gradient top bar */}
+              <div className="h-1.5 animate-gradient" style={{background:'linear-gradient(90deg,#006D77,#D4AF37,#83C5BE,#006D77)',backgroundSize:'200% 100%'}} />
 
               <div className="p-6 space-y-5">
-                {/* Branding and Dark Mode Switch */}
+                {/* Logo row */}
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3.5">
-                    <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#006D77] dark:bg-[#005a63] text-white shadow-md shadow-teal-700/10 shrink-0 border border-teal-400/20 relative overflow-hidden group">
-                      <div className="absolute inset-0 bg-gradient-to-tr from-white/10 to-transparent opacity-40" />
-                      <img src={LogoImg} alt="Kudla Explorer Logo" className="w-8 h-8 object-contain relative z-10" />
+                  <div className="flex items-center gap-3">
+                    <div className="relative">
+                      <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-gradient-to-br from-[#006D77] to-[#004d55] shadow-lg shadow-teal-900/20 shrink-0 overflow-hidden">
+                        <img src={LogoImg} alt="Logo" className="w-9 h-9 object-contain" />
+                      </div>
+                      {/* Live dot */}
+                      <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white dark:border-[#161a18] animate-pulse" />
                     </div>
                     <div>
-                      <h1 className="text-xl font-bold tracking-tight font-serif text-[#006D77] dark:text-[#83C5BE] leading-none flex items-center gap-1">
-                        Kudla <span className="text-[#D4AF37] italic font-normal">Explorer</span>
-                      </h1>
-                      <div className="flex items-center space-x-1.5 mt-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <p className="text-[8.5px] uppercase tracking-widest text-[#006D77]/80 dark:text-gray-400 font-extrabold">
-                          Coastal Digital Concierge
-                        </p>
+                      <div className="text-lg font-serif font-black text-[#006D77] dark:text-[#83C5BE] leading-tight">
+                        Kudla <span className="italic font-normal text-[#D4AF37]">Explorer</span>
                       </div>
+                      <p className="text-[9px] uppercase tracking-[0.2em] text-[#006D77]/60 dark:text-neutral-500 font-bold mt-0.5">
+                        Coastal Digital Concierge
+                      </p>
                     </div>
                   </div>
 
-                  {/* Dark Mode Toggle Switch */}
+                  {/* Dark mode toggle */}
                   <button
                     onClick={() => setDarkMode(!darkMode)}
-                    className="p-2.5 rounded-xl bg-black/5 dark:bg-white/10 text-gray-700 dark:text-[#D4AF37] hover:scale-105 active:scale-95 transition-all outline-none"
-                    title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                    className="w-9 h-9 rounded-xl flex items-center justify-center bg-black/5 dark:bg-white/8 text-neutral-600 dark:text-[#D4AF37] hover:scale-110 active:scale-90 transition-all duration-200 border border-black/5 dark:border-white/10"
+                    title={darkMode ? 'Light mode' : 'Dark mode'}
                   >
                     {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                   </button>
                 </div>
 
-                {/* Progress Tracking Section */}
-                <div className={`${c.accent} p-5 rounded-2xl border-2 border-[#D1D1D1] dark:border-[#333333] space-y-4`}>
+                {/* Progress Section */}
+                <div className={`${darkMode ? 'bg-white/4' : 'bg-black/3'} p-5 rounded-2xl border border-black/8 dark:border-white/8 space-y-4`}>
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-mono font-black uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                      Journey Pulse
-                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400">Journey Pulse</span>
                     {stats.percent > 0 && (
                       <button
                         onClick={resetProgress}
-                        className="text-xs font-bold text-[#006D77] dark:text-[#83C5BE] hover:underline flex items-center space-x-1"
-                        title="Reset all progress"
+                        className="text-[10px] font-bold text-[#006D77] dark:text-[#83C5BE] hover:opacity-70 flex items-center gap-1 transition-opacity"
                       >
-                        <RotateCcw className="w-3" />
-                        <span>Reset</span>
+                        <RotateCcw className="w-3 h-3" />
+                        Reset
                       </button>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-4">
                     <div>
                       <span className="text-3xl font-serif font-black tracking-tight block">
-                        {stats.visitedCount} <span className="text-sm font-sans font-semibold text-neutral-500 dark:text-neutral-400">/ {stats.totalCount} DESTS</span>
+                        {stats.visitedCount}
+                        <span className="text-sm font-sans font-medium text-neutral-400 ml-1">/ {stats.totalCount}</span>
                       </span>
-                      <p className="text-xs text-neutral-500 dark:text-neutral-400 font-bold uppercase tracking-wider mt-0.5">Destinations Complete</p>
+                      <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider mt-0.5">Destinations visited</p>
                     </div>
 
-                    {/* Dual-layered metallic progress ring */}
+                    {/* Progress ring */}
                     <div className="relative w-16 h-16 flex items-center justify-center shrink-0">
-                      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white to-[#E8C29E]/10 dark:from-neutral-800 dark:to-neutral-900 shadow-inner border border-neutral-300/10 dark:border-neutral-700/20" />
-                      <svg className="w-full h-full transform -rotate-90 relative z-10 drop-shadow-[0_2px_6px_rgba(0,109,119,0.12)]">
+                      <svg className="w-full h-full -rotate-90" viewBox="0 0 64 64">
                         <defs>
-                          <linearGradient id="conciergeTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stopColor="#006D77" />
                             <stop offset="100%" stopColor="#83C5BE" />
                           </linearGradient>
-                          <radialGradient id="metallicReflection" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stopColor="rgba(255,255,255,0.15)" />
-                            <stop offset="100%" stopColor="rgba(0,0,0,0.05)" />
-                          </radialGradient>
                         </defs>
-                        {/* Background track circle */}
+                        <circle cx="32" cy="32" r="26" fill="transparent" stroke={darkMode ? '#2a2a2a' : '#f0ebe3'} strokeWidth="5" />
                         <circle
-                          cx="32"
-                          cy="32"
-                          r="26"
-                          fill="transparent"
-                          stroke={darkMode ? "#1F2522" : "#F4ECE4"}
-                          strokeWidth="5"
-                        />
-                        {/* Dynamic colorful path */}
-                        <circle
-                          cx="32"
-                          cy="32"
-                          r="26"
-                          fill="transparent"
-                          stroke="url(#conciergeTeal)"
-                          strokeWidth="5"
-                          strokeLinecap="round"
+                          cx="32" cy="32" r="26" fill="transparent"
+                          stroke="url(#ringGrad)" strokeWidth="5" strokeLinecap="round"
                           strokeDasharray={2 * Math.PI * 26}
                           strokeDashoffset={2 * Math.PI * 26 * (1 - stats.percent / 100)}
                           className="transition-all duration-700 ease-out"
-                        />
-                        {/* Subtle gloss overlay */}
-                        <circle
-                          cx="32"
-                          cy="32"
-                          r="26"
-                          fill="url(#metallicReflection)"
-                          stroke="transparent"
+                          style={{filter:'drop-shadow(0 0 6px rgba(0,109,119,0.5))'}}
                         />
                       </svg>
-                      {/* Percent in center matching elegant typeface */}
-                      <span className="absolute z-20 text-xs font-sans font-black tracking-tight text-[#006D77] dark:text-[#83C5BE]">{stats.percent}%</span>
+                      <span className="absolute text-[11px] font-black text-[#006D77] dark:text-[#83C5BE]">{stats.percent}%</span>
                     </div>
                   </div>
 
-                  {/* Refined Mustard-Gold Tip Box */}
-                  <div className="bg-[#D4AF37]/10 dark:bg-[#D4AF37]/5 border-2 border-[#D4AF37]/30 dark:border-[#D4AF37]/20 rounded-xl p-4 flex items-start space-x-2.5 shadow-sm">
-                    <Info className="w-5 h-5 text-amber-600 dark:text-[#D4AF37] shrink-0 mt-0.5" />
-                    <p className="text-[14px] font-bold text-amber-950 dark:text-amber-200 leading-relaxed font-sans">
-                      Tap the circle checkmark left of itinerary cards to flag completed locations as you explore.
+                  {/* Tip */}
+                  <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/25 rounded-xl p-3 flex items-start gap-2.5">
+                    <Info className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                    <p className="text-[12px] font-medium text-amber-900 dark:text-amber-200 leading-relaxed">
+                      Tap the circle left of each card to mark it visited.
                     </p>
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            {/* LAPTOP ONLY: DOCKED GUIDE AND TRANSLATOR TILES */}
+            {/* Sidebar secondary panels */}
             <div className="hidden lg:block space-y-4">
-              <div className={`border rounded-2xl overflow-hidden shadow-md p-5 ${c.card}`}>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#006D77] dark:text-[#83C5BE] mb-4 flex items-center space-x-2 font-mono">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="glass-card rounded-2xl overflow-hidden p-5"
+              >
+                <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-[#006D77] dark:text-[#83C5BE] mb-4 flex items-center gap-2">
                   <Car className="w-4 h-4" />
-                  <span>Rickshaws & Weather</span>
+                  <span>Rickshaws &amp; Weather</span>
                 </h3>
 
                 {/* Auto Rickshaw Guide */}
@@ -354,7 +354,7 @@ export default function App() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               {/* DOCKED MULTILINGUAL DICTIONARY (English, Tulu, Kannada and Malayalam - Grouped by Intent) */}
               <div className={`border p-5 ${c.card} shadow-md`}>
@@ -426,83 +426,76 @@ export default function App() {
 
           </div>
 
-          {/* RIGHT COLUMN: ITINERARY TIMELINE & DYNAMIC CONTROLS */}
-          <div className="lg:col-span-8 space-y-6">
+          {/* RIGHT COLUMN */}
+          <div className="lg:col-span-8 space-y-5">
 
-            {/* Beautiful Custom Info Box for the Temple Morning Starts with Warm Deep Accents */}
-            <div className={`p-5 border-2 rounded-3xl flex flex-col sm:flex-row items-center sm:items-start gap-4 transition-all duration-300 bg-gradient-to-br from-[#FFF9F2] via-white to-[#FDF8F3] dark:from-[#231C13] dark:via-[#1A201C] dark:to-[#121513] border-amber-500/30 dark:border-amber-950/45 shadow-xl shadow-amber-900/5`}>
-              <div className="shrink-0">
-                <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#9B6B1F] via-[#D4AF37] to-[#F59E0B] flex items-center justify-center shadow-lg shadow-amber-500/20 border border-amber-300/30 overflow-hidden">
-                  <div className="absolute inset-2.5 rounded-full border border-white/20 flex items-center justify-center">
-                    {/* Sunrise inspired glowing source instead of hands */}
-                    <span className="w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_12px_#fff] animate-pulse" />
-                    <span className="absolute w-6 h-6 rounded-full border border-dashed border-white/15 animate-spin-slow" />
-                  </div>
-                  {/* Stylized Morning Temple roof architecture on top */}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-8 h-8 text-neutral-900 absolute top-2.5 shrink-0 opacity-80" strokeWidth="1.5">
-                    <path d="M12 2l-6 5h12l-6-5z" fill="rgba(255,255,255,0.15)" />
-                    <path d="M4 11h16M7 11v8m5-8v8m5-8v8M3 19h18" />
-                  </svg>
-                  <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20" />
-                </div>
+            {/* Early temple notice */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-4"
+            >
+              <div className="w-12 h-12 shrink-0 rounded-xl bg-gradient-to-tr from-amber-600 to-yellow-400 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20">
+                🌅
               </div>
-
-              <div className="space-y-2 text-center sm:text-left flex-1">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <h3 className="font-serif font-black text-[18px] text-amber-800 dark:text-[#E9D7C1] tracking-tight">
-                    🌅 Optional Early Morning Temple Starts
-                  </h3>
-                  <div className="inline-flex self-center sm:self-start">
-                    <span className="bg-[#1A1A1A] text-white dark:bg-amber-500/10 dark:text-amber-400 px-3 py-1 rounded-lg font-mono font-bold tracking-wider text-[11px] border border-neutral-400/30 dark:border-amber-500/20">
-                      07:00 AM
-                    </span>
-                  </div>
+              <div className="text-center sm:text-left">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+                  <h3 className="font-serif font-bold text-base text-amber-800 dark:text-amber-200">Optional Early Morning Temple Starts</h3>
+                  <span className="text-[10px] font-bold bg-neutral-900 text-white dark:bg-amber-500/15 dark:text-amber-400 px-2 py-0.5 rounded-md tracking-wider">07:00 AM</span>
                 </div>
-                <p className="text-[16px] text-[#4A4A4A] dark:text-neutral-300 leading-relaxed font-semibold font-sans">
-                  Both days are loaded with iconic temple tracks for deep coastal immersion. Start your pilgrimage early at <strong>07:00 AM</strong> to participate in early morning rituals and beat the intense coastal heat.
+                <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+                  Start early to join morning rituals and beat the coastal heat.
                 </p>
               </div>
-            </div>
+            </motion.div>
 
-            {/* Day switch indicator with Refined Typography and Sleek Toggle */}
-            <div className={`border-2 rounded-2xl p-5 md:p-6 ${c.card} flex flex-col md:flex-row items-center justify-between gap-5 shadow-[0_4px_6px_rgba(0,0,0,0.1)] transition-all`}>
-
-              <div className="flex flex-col text-center md:text-left">
-                <span className="text-[12px] font-sans tracking-widest text-[#006D77] dark:text-[#E9D7C1] uppercase font-black">
-                  Active Adventure Roadmap
-                </span>
-                <h2 className="text-xl md:text-2xl font-serif font-black tracking-tight mt-1 text-[#212121] dark:text-[#F5F5F5]">
-                  {activeDay === 'day1' ? 'Day 1: Saturday Coastal & Sea Classics' : 'Day 2: Sunday Sacred Rocks & Springs'}
+            {/* Day switcher */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+            >
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[#006D77] dark:text-teal-400 font-bold mb-0.5">Active Roadmap</p>
+                <h2 className="text-xl sm:text-2xl font-serif font-black tracking-tight">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={activeDay}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.2 }}
+                      className="block"
+                    >
+                      {activeDay === 'day1' ? 'Day 1 — Saturday Coastal Classics' : 'Day 2 — Sunday Sacred &amp; Springs'}
+                    </motion.span>
+                  </AnimatePresence>
                 </h2>
               </div>
 
-              {/* Sleek Single Horizontal Unit Segmented Day switch bar with Soft Edges */}
-              <div className="w-full md:w-auto flex bg-neutral-100 dark:bg-neutral-800/40 p-1.5 rounded-xl border border-neutral-200/40 dark:border-neutral-800" id="day-switcher-responsive">
-                <button
-                  onClick={() => setActiveDay('day1')}
-                  className={`relative flex-1 md:flex-none px-6 py-2.5 text-xs font-black rounded-xl transition-all duration-300 outline-none select-none flex items-center justify-center space-x-1 ${activeDay === 'day1'
-                    ? 'text-gray-950 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 shadow-[0_4px_15px_rgba(212,175,55,0.3)] border border-amber-300/40 relative overflow-hidden font-serif'
-                    : 'text-[#4A4A4A] dark:text-gray-400 hover:text-gray-200 bg-transparent font-sans'
+              <div className="flex bg-black/5 dark:bg-white/5 p-1 rounded-xl gap-1 w-full sm:w-auto" id="day-switcher-responsive">
+                {(['day1', 'day2'] as const).map((day) => (
+                  <button
+                    key={day}
+                    onClick={() => setActiveDay(day)}
+                    className={`relative flex-1 sm:flex-none px-6 py-2.5 text-xs font-bold rounded-lg transition-all duration-300 outline-none select-none ${
+                      activeDay === day
+                        ? 'bg-gradient-to-r from-[#006D77] to-[#009aaa] text-white shadow-lg shadow-teal-900/20'
+                        : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
                     }`}
-                >
-                  <span className="relative z-10">Saturday</span>
-                </button>
-                <button
-                  onClick={() => setActiveDay('day2')}
-                  className={`relative flex-1 md:flex-none px-6 py-2.5 text-xs font-black rounded-xl transition-all duration-300 outline-none select-none flex items-center justify-center space-x-1 ${activeDay === 'day2'
-                    ? 'text-gray-950 bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 shadow-[0_4px_15px_rgba(212,175,55,0.3)] border border-amber-300/40 relative overflow-hidden font-serif'
-                    : 'text-[#4A4A4A] dark:text-gray-400 hover:text-gray-200 bg-transparent font-sans'
-                    }`}
-                >
-                  <span className="relative z-10">Sunday</span>
-                </button>
+                  >
+                    {day === 'day1' ? '🌊 Saturday' : '🏛️ Sunday'}
+                  </button>
+                ))}
               </div>
+            </motion.div>
 
-            </div>
-
-            {/* Timeline Wrapper (Responsive spacing) */}
+            {/* Timeline */}
             <div className="relative pl-2 sm:pl-4 py-2">
-              <div className="absolute left-[30px] top-4 bottom-8 w-0.5 border-l-2 border-dashed border-[#A0A0A0] dark:border-neutral-700 pointer-events-none" />
+              {/* Gradient vertical line */}
+              <div className="absolute left-[30px] top-4 bottom-8 w-0.5 bg-gradient-to-b from-[#006D77] via-[#D4AF37] to-[#83C5BE] opacity-30 pointer-events-none" />
 
               <AnimatePresence mode="popLayout">
                 {activeItinerary.map((item, index) => {
@@ -514,80 +507,72 @@ export default function App() {
                     return (
                       <motion.div
                         key={item.id}
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -15 }}
-                        transition={{ duration: 0.25, delay: index * 0.05 }}
-                        className="mb-6 ml-14 flex items-center"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -10 }}
+                        transition={{ duration: 0.2, delay: index * 0.04 }}
+                        className="mb-5 ml-14 flex items-center"
                         id={item.id}
                       >
-                        {/* Bullet */}
-                        <span className="absolute left-[24px] flex items-center justify-center w-3 h-3 rounded-full bg-[#D4AF37] border-2 border-white dark:border-[#1E1E1E] shadow-sm" />
-
-                        <div className={`px-4 py-2 rounded-xl text-xs font-bold text-[#D4AF37] uppercase tracking-wider font-mono flex items-center space-x-2 border-2 border-[#D1D1D1] dark:border-[#333333] ${darkMode ? 'bg-[#1E1E1E]' : 'bg-white'}`}>
-                          <Navigation className="rotate-45 w-3.5 h-3.5 text-[#D4AF37]" />
-                          <span>{item.time} • {item.shortDescription}</span>
+                        <span className="absolute left-[24px] w-3 h-3 rounded-full bg-[#D4AF37]/80 border-2 border-white dark:border-[#0D0D0D] shadow-sm" />
+                        <div className={`px-4 py-2 rounded-xl text-xs font-semibold text-[#D4AF37] uppercase tracking-wider flex items-center gap-2 border border-[#D4AF37]/20 bg-[#D4AF37]/5`}>
+                          <Navigation className="rotate-45 w-3 h-3" />
+                          <span>{item.time} · {item.shortDescription}</span>
                         </div>
                       </motion.div>
                     );
                   }
 
-                  // Render Standard Itinerary Cards
                   return (
                     <motion.div
                       key={item.id}
-                      initial={{ opacity: 0, scale: 0.98, y: 20 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.98, y: -20 }}
-                      transition={{ duration: 0.3, delay: index * 0.04 }}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.35, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
                       id={item.id}
-                      className={`relative mb-6 ml-14 group transition-all duration-300 ${isVisited ? 'opacity-40 grayscale-[15%]' : ''
-                        }`}
+                      className={`relative mb-5 ml-14 group transition-opacity duration-300 ${isVisited ? 'opacity-40' : ''}`}
                     >
-                      {/* Interactive Floating Checklist Toggle Badge on Timeline Line */}
+                      {/* Check badge */}
                       <button
                         onClick={(e) => toggleVisited(item.id, e)}
-                        className={`absolute -left-[42px] top-4 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all shadow-sm ${isVisited
-                          ? 'bg-[#006D77] border-2 border-[#006D77] text-white'
-                          : 'bg-white dark:bg-[#1E1E1E] border-2 border-[#A0A0A0] text-[#A0A0A0] hover:border-[#006D77] hover:text-[#006D77]'
-                          }`}
-                        title={isVisited ? 'Mark as active' : 'Mark as Visited'}
+                        className={`absolute -left-[42px] top-4 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all duration-300 ${
+                          isVisited
+                            ? 'bg-[#006D77] border-2 border-[#006D77] text-white shadow-lg shadow-teal-900/30'
+                            : 'bg-white dark:bg-[#1a1a1a] border-2 border-neutral-300 dark:border-neutral-700 text-neutral-400 hover:border-[#006D77] hover:text-[#006D77] hover:scale-110'
+                        }`}
+                        title={isVisited ? 'Mark as active' : 'Mark as visited'}
                       >
-                        {isVisited ? (
-                          <CheckCircle2 className="w-5 h-5 text-white stroke-[3.5]" />
-                        ) : (
-                          <Circle className="w-4 h-4 hover:text-[#006D77] stroke-[2.2]" />
-                        )}
+                        {isVisited ? <CheckCircle2 className="w-4 h-4 text-white" /> : <Circle className="w-3.5 h-3.5" />}
                       </button>
 
-                      {/* Travel Itinerary Body Box */}
+                      {/* Card */}
                       <div
                         onClick={() => toggleExpand(item.id)}
-                        className={`border-2 rounded-2xl cursor-pointer transition-all duration-200 overflow-hidden ${c.card} ${isExpanded
-                          ? 'ring-2 ring-[#006D77]/40 border-[#006D77]'
-                          : 'hover:border-neutral-400 dark:hover:border-neutral-600'
-                          }`}
+                        className={`glass-card card-lift rounded-2xl cursor-pointer overflow-hidden transition-all duration-200 ${
+                          isExpanded
+                            ? 'ring-2 ring-[#006D77]/30 shadow-xl shadow-teal-900/10'
+                            : ''
+                        }`}
                       >
                         {/* Header Details */}
                         <div className="p-4 select-none">
-                          <div className="flex items-center justify-between mb-2 pb-1 border-b border-neutral-100 dark:border-neutral-800">
-                            <span className="text-[14px] sm:text-[15px] font-black text-[#006D77] dark:text-[#D4AF37] uppercase tracking-wider font-mono">
-                              {item.time} {item.id.includes('mangaladevi') || item.id.includes('kadri') ? '🌅 7 AM OPTIONAL' : ''}
-                            </span>
-
-                            {/* Checkbox text indicator */}
-                            {isVisited && (
-                              <span className="text-[10px] bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded font-black font-mono">
-                                COMPLETED
+                            <div className="flex items-center justify-between mb-2.5">
+                              <span className="text-[11px] sm:text-[12px] font-bold text-[#006D77] dark:text-[#D4AF37] uppercase tracking-[0.15em] font-mono bg-[#006D77]/8 dark:bg-[#D4AF37]/10 px-2.5 py-1 rounded-lg">
+                                {item.time}{item.id.includes('mangaladevi') || item.id.includes('kadri') ? ' · 🌅 7AM Optional' : ''}
                               </span>
-                            )}
-                          </div>
+                                     {isVisited && (
+                                <span className="text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-lg font-bold tracking-wider">
+                                  ✓ Done
+                                </span>
+                              )}
+                            </div>
 
                           <div className="flex items-start justify-between">
-                            <div className="flex space-x-3 items-center mr-2">
-                              <div className="p-2.5 rounded-lg bg-[#006D77]/5 dark:bg-[#83C5BE]/5 border-2 border-[#D1D1D1] dark:border-[#333333] shrink-0">
-                                {getActivityIcon(item.type)}
-                              </div>
+                              <div className="flex space-x-3 items-center mr-2">
+                                <div className="p-2 rounded-xl bg-[#006D77]/8 dark:bg-[#83C5BE]/8 shrink-0">
+                                  {getActivityIcon(item.type)}
+                                </div>
                               <div>
                                 <h3 className={`font-serif text-[18px] sm:text-[20px] tracking-tight leading-snug ${isVisited ? 'line-through text-neutral-400 dark:text-neutral-500 font-bold' : 'font-black text-[#212121] dark:text-[#F5F5F5]'
                                   }`}>
@@ -725,37 +710,27 @@ export default function App() {
 
         </div>
 
-        {/* MOBILE OR TABLET ONLY COLLAPSED FLOATING ACTION SHEET CONTROLS */}
-        <div className="lg:hidden fixed bottom-6 right-6 z-40">
-          <button
+        {/* Mobile FAB */}
+        <div className="lg:hidden fixed bottom-6 right-5 z-40">
+          <motion.button
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.93 }}
             onClick={() => setIsLogisticsOpen(true)}
-            className="w-16 h-16 bg-white dark:bg-zinc-950 rounded-full shadow-[0_15px_35px_rgba(212,175,55,0.3)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.6)] flex flex-col items-center justify-center border-2 border-[#D4AF37] hover:border-amber-400 dark:border-[#D4AF37]/95 transition-all hover:scale-105 active:scale-95 cursor-pointer outline-none relative group"
+            className="w-14 h-14 bg-gradient-to-br from-[#006D77] to-[#009aaa] rounded-2xl shadow-xl shadow-teal-900/30 flex flex-col items-center justify-center gap-1 outline-none relative overflow-hidden"
           >
-            {/* Shimmer effect inside the FAB */}
-            <div className="absolute inset-0.5 rounded-full bg-gradient-to-tr from-transparent via-white/5 to-white/10 opacity-60 pointer-events-none" />
-            <div className="relative">
-              <Car className="w-5 h-5 text-[#D4AF37] stroke-[2.2]" />
-              <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white dark:ring-zinc-950 animate-pulse" />
-            </div>
-            <span className="text-[8px] uppercase font-black text-gray-800 dark:text-[#D4AF37] tracking-widest mt-1">
-              GUIDE
-            </span>
-          </button>
+            <div className="animate-shimmer absolute inset-0" />
+            <Car className="w-5 h-5 text-white relative z-10" />
+            <span className="text-[7px] uppercase font-bold text-white/80 tracking-widest relative z-10">Guide</span>
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          </motion.button>
         </div>
 
-        {/* Dynamic footer matching general layout */}
-        <footer className={`mt-12 p-6 border-t text-center sm:flex sm:justify-between sm:items-center ${c.border} text-xs ${c.textMuted}`}>
-          <div>
-            <p className="font-bold uppercase tracking-wider mb-1 sm:mb-0">
-              © 2026 Kudla Explorer Terminal
-            </p>
-            <p className="text-[10px] text-gray-400">Perfectly fitted for High-DPI screens, mobile ricks, and desktop dashboards.</p>
-          </div>
-          <div className="mt-3 sm:mt-0 flex items-center justify-center space-x-2">
-            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span className="font-bold uppercase tracking-wider font-mono text-[9px]">
-              Offline Database & Live Coordinates Ready
-            </span>
+        {/* Footer */}
+        <footer className="mt-10 px-6 py-5 border-t border-black/8 dark:border-white/8 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-neutral-400">
+          <p className="font-medium">© 2026 Kudla Weekend Explorer · All rights reserved</p>
+          <div className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="font-medium tracking-wide">Offline-ready · GPS coordinates live</span>
           </div>
         </footer>
 
